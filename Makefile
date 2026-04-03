@@ -5,9 +5,10 @@ APP_LABEL_SLUG = $(shell echo "$(APP_LABEL)" | tr ' ' '_')
 BUILD_DIR = build/$(APP_LABEL_SLUG)
 OUT = $(BUILD_DIR)/$(APP_LABEL_SLUG)
 
-TOOLCHAIN_DIR = /sdk/aarch64-linux-gnu-7.5.0-linaro
-SYSROOT_DIR = /sdk/usr
-SDL_DIR = /sdk/SDL2-2.26.1
+BASE_PATH ?= /home/robo/trimui
+TOOLCHAIN_DIR = $(BASE_PATH)/aarch64-linux-gnu-7.5.0-linaro
+SYSROOT_DIR = $(BASE_PATH)/usr
+SDL_DIR = $(BASE_PATH)/SDL2-2.26.1
 
 # Compiler Setup
 CXX = $(TOOLCHAIN_DIR)/bin/aarch64-linux-gnu-g++
